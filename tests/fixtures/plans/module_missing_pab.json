@@ -1,0 +1,158 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.8",
+  "planned_values": {
+    "root_module": {
+      "resources": [],
+      "child_modules": [
+        {
+          "address": "module.storage",
+          "resources": [
+            {
+              "address": "module.storage.aws_s3_bucket.data",
+              "mode": "managed",
+              "type": "aws_s3_bucket",
+              "name": "data",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "bucket": "data-bkt",
+                "tags_all": {
+                  "CostCentre": "1234",
+                  "Owner": "platform",
+                  "Environment": "test"
+                }
+              },
+              "sensitive_values": {}
+            },
+            {
+              "address": "module.storage.aws_s3_bucket_server_side_encryption_configuration.data",
+              "mode": "managed",
+              "type": "aws_s3_bucket_server_side_encryption_configuration",
+              "name": "data",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "rule": [
+                  {
+                    "apply_server_side_encryption_by_default": [
+                      {
+                        "sse_algorithm": "aws:kms"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "sensitive_values": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "module.storage.aws_s3_bucket.data",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "data",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "module_address": "module.storage",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": "data-bkt",
+          "tags_all": {
+            "CostCentre": "1234",
+            "Owner": "platform",
+            "Environment": "test"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.storage.aws_s3_bucket_server_side_encryption_configuration.data",
+      "mode": "managed",
+      "type": "aws_s3_bucket_server_side_encryption_configuration",
+      "name": "data",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "module_address": "module.storage",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "rule": [
+            {
+              "apply_server_side_encryption_by_default": [
+                {
+                  "sse_algorithm": "aws:kms"
+                }
+              ]
+            }
+          ]
+        },
+        "after_unknown": {
+          "bucket": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws"
+      }
+    },
+    "root_module": {
+      "resources": [],
+      "module_calls": {
+        "storage": {
+          "source": "./modules/storage",
+          "module": {
+            "resources": [
+              {
+                "address": "aws_s3_bucket.data",
+                "mode": "managed",
+                "type": "aws_s3_bucket",
+                "name": "data",
+                "provider_config_key": "aws",
+                "schema_version": 0,
+                "expressions": {}
+              },
+              {
+                "address": "aws_s3_bucket_server_side_encryption_configuration.data",
+                "mode": "managed",
+                "type": "aws_s3_bucket_server_side_encryption_configuration",
+                "name": "data",
+                "provider_config_key": "aws",
+                "schema_version": 0,
+                "expressions": {
+                  "bucket": {
+                    "references": [
+                      "aws_s3_bucket.data.id",
+                      "aws_s3_bucket.data"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

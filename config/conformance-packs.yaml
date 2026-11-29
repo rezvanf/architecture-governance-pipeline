@@ -1,0 +1,42 @@
+# AWS Config conformance packs deployed by infra/conformance-packs (Terraform) and
+# reported on by `govern conformance report`.
+#
+# `govern conformance sync` downloads each enabled pack's template from AWS's sample
+# repository, and builds config/conformance-mapping.json from the AWS docs page that
+# maps the pack's Config rules to framework controls (e.g. Well-Architected REL-10).
+#
+# These are AWS sample templates: they do not by themselves make you compliant with
+# any standard. Review each template, and check its rules are available in your region.
+template_source: https://raw.githubusercontent.com/awslabs/aws-config-rules/master/aws-config-conformance-packs/
+docs_source: https://docs.aws.amazon.com/config/latest/developerguide/
+
+packs:
+  - id: wa-security
+    title: AWS Well-Architected Framework - Security Pillar
+    framework: well-architected
+    template: Operational-Best-Practices-for-AWS-Well-Architected-Security-Pillar.yaml
+    mapping_page: operational-best-practices-for-wa-Security-Pillar
+    enabled: true
+
+  - id: wa-reliability
+    title: AWS Well-Architected Framework - Reliability Pillar
+    framework: well-architected
+    template: Operational-Best-Practices-for-AWS-Well-Architected-Reliability-Pillar.yaml
+    mapping_page: operational-best-practices-for-wa-Reliability-Pillar
+    enabled: true
+
+  - id: ncsc-caf
+    title: NCSC Cyber Assessment Framework (CAF)
+    framework: ncsc-caf
+    template: Operational-Best-Practices-for-NCSC-CAF.yaml
+    mapping_page: operational-best-practices-for-ncsc_cafv3
+    enabled: true
+
+  # Service-focused pack: no control table, so its rules are linked to
+  # Well-Architected IDs through the two Well-Architected mappings above.
+  - id: data-resiliency
+    title: Data Resiliency
+    framework: ""
+    template: Operational-Best-Practices-for-Data-Resiliency.yaml
+    mapping_page: ""
+    enabled: true

@@ -1,0 +1,42 @@
+# MCP servers the aggregation layer queries for live AWS guidance.
+# Requires: pip install '.[mcp]'
+# Check connectivity and see each server's real tools with:  govern mcp-check
+#
+# Tool and argument names are matched against the server's own tool list at
+# runtime, so a prefixed name (aws___search_documentation) or a renamed query
+# parameter still works. {pillar}, {topic} and {query} are filled in per call.
+timeout_seconds: 60
+
+mcp_servers:
+  # Fully managed remote server from AWS. Indexes AWS docs, What's New posts,
+  # blogs and the Well-Architected Framework. No AWS account or credentials;
+  # rate limited. https://awslabs.github.io/mcp/servers/aws-knowledge-mcp-server
+  - name: aws-knowledge
+    enabled: true
+    transport: http
+    url: https://knowledge-mcp.global.api.aws
+    tool: search_documentation
+    query: "AWS Well-Architected Framework {pillar} pillar best practices for {topic}"
+    arguments:
+      search_phrase: "{query}"
+      limit: 5
+    read_tool: read_documentation   # fetch the top result page as markdown
+    read_top: 1
+    max_chars: 4000
+
+  # Local server that inspects your AWS account's security posture (Security Hub,
+  # GuardDuty, IAM Access Analyzer, ...). Needs `uv` on PATH and read-only AWS
+  # credentials. It reports on live state, so it suits Phase 4 more than design
+  # review; enable it once you have picked the tool you want (see mcp-check).
+  # https://awslabs.github.io/mcp/servers/well-architected-security-mcp-server
+  - name: aws-well-architected-security
+    enabled: false
+    transport: stdio
+    command: uvx
+    args: ["--from", "awslabs.well-architected-security-mcp-server", "well-architected-security-mcp-server"]
+    env:
+      AWS_PROFILE: default
+      AWS_REGION: eu-west-2
+      FASTMCP_LOG_LEVEL: ERROR
+    tool: CheckSecurityServices
+    arguments: {}

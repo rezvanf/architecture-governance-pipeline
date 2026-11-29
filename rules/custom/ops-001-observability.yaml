@@ -1,0 +1,12 @@
+id: ORG-OPS-001
+title: Define monitoring and alerting
+pillar: operational_excellence
+severity: medium
+well_architected: [OPS-8]   # Well-Architected question ID(s)
+applies_to: ["*"]
+description: Every design must describe how the workload is monitored, logged and alerted on.
+intent:
+  requires_any: [cloudwatch, monitoring, alarm, observability, logging, tracing]
+remediation: Add a section covering metrics, logs, traces, alarms and on-call ownership.
+references:
+  - "Well-Architected OPS08: How do you utilize workload observability?"

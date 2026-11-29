@@ -1,0 +1,10 @@
+[
+  [
+    "ORG-SEC-001",
+    "aws_s3_bucket.b[\"a\"]"
+  ],
+  [
+    "ORG-SEC-001",
+    "aws_s3_bucket.b[\"z\"]"
+  ]
+]

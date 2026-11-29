@@ -1,0 +1,109 @@
+{
+  "format_version": "1.0",
+  "terraform_version": "1.9.8",
+  "values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_s3_bucket.invoices",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "invoices",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "id": "orders-invoices-prod",
+            "bucket": "orders-invoices-prod",
+            "arn": "arn:aws:s3:::orders-invoices-prod",
+            "tags": {},
+            "tags_all": {
+              "CostCentre": "1234",
+              "Owner": "payments-platform",
+              "Environment": "production"
+            }
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_s3_bucket_server_side_encryption_configuration.invoices",
+          "mode": "managed",
+          "type": "aws_s3_bucket_server_side_encryption_configuration",
+          "name": "invoices",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "id": "orders-invoices-prod",
+            "bucket": "orders-invoices-prod",
+            "rule": [
+              {
+                "apply_server_side_encryption_by_default": [
+                  {
+                    "sse_algorithm": "aws:kms",
+                    "kms_master_key_id": "arn:aws:kms:eu-west-2:111122223333:key/abcd"
+                  }
+                ],
+                "bucket_key_enabled": false
+              }
+            ]
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.invoices",
+          "mode": "managed",
+          "type": "aws_s3_bucket_public_access_block",
+          "name": "invoices",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "id": "orders-invoices-prod",
+            "bucket": "orders-invoices-prod",
+            "block_public_acls": false,
+            "block_public_policy": true,
+            "ignore_public_acls": true,
+            "restrict_public_buckets": true
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_db_instance.orders",
+          "mode": "managed",
+          "type": "aws_db_instance",
+          "name": "orders",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "id": "db-ABC123",
+            "identifier": "orders-prod",
+            "engine": "postgres",
+            "storage_encrypted": true,
+            "multi_az": false,
+            "backup_retention_period": 1,
+            "tags_all": {
+              "CostCentre": "1234",
+              "Owner": "payments-platform",
+              "Environment": "production"
+            }
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_s3_bucket.scratch",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "scratch",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "id": "orders-scratch-tmp",
+            "bucket": "orders-scratch-tmp",
+            "arn": "arn:aws:s3:::orders-scratch-tmp",
+            "tags": {},
+            "tags_all": {}
+          },
+          "sensitive_values": {}
+        }
+      ]
+    }
+  }
+}

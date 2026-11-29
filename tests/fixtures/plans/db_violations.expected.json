@@ -1,0 +1,14 @@
+[
+  [
+    "ORG-REL-001",
+    "aws_db_instance.orders"
+  ],
+  [
+    "ORG-REL-002",
+    "aws_db_instance.orders"
+  ],
+  [
+    "ORG-SEC-001",
+    "aws_db_instance.orders"
+  ]
+]

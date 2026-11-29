@@ -1,0 +1,51 @@
+{
+  "collected_at": "2026-11-29T21:30:00+00:00",
+  "packs": [
+    {
+      "name": "governance-wa-reliability",
+      "rules": [
+        {
+          "rule": "rds-multi-az-support-conformance-pack-abc123",
+          "source_identifier": "RDS_MULTI_AZ_SUPPORT",
+          "results": [
+            {
+              "resource_type": "AWS::RDS::DBInstance",
+              "resource_id": "orders-prod",
+              "compliance": "NON_COMPLIANT",
+              "annotation": ""
+            }
+          ]
+        },
+        {
+          "rule": "db-instance-backup-enabled-conformance-pack-abc123",
+          "source_identifier": "DB_INSTANCE_BACKUP_ENABLED",
+          "results": [
+            {
+              "resource_type": "AWS::RDS::DBInstance",
+              "resource_id": "orders-prod",
+              "compliance": "COMPLIANT",
+              "annotation": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "governance-wa-security",
+      "rules": [
+        {
+          "rule": "s3-bucket-level-public-access-prohibited-conformance-pack-def456",
+          "source_identifier": "S3_BUCKET_LEVEL_PUBLIC_ACCESS_PROHIBITED",
+          "results": [
+            {
+              "resource_type": "AWS::S3::Bucket",
+              "resource_id": "orders-scratch-tmp",
+              "compliance": "NON_COMPLIANT",
+              "annotation": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+id: ORG-SEC-002
+title: Block public access on S3 buckets
+pillar: security
+severity: critical
+well_architected: [SEC-3]   # Well-Architected question ID(s)
+applies_to: [s3]
+description: S3 buckets must block all public access unless an approved exception exists.
+intent:
+  requires_any: [block public access, private bucket, public access block, origin access control]
+checks:
+  - tf_type: aws_s3_bucket
+    condition: has_companion
+    companion: aws_s3_bucket_public_access_block
+    link: bucket
+  - tf_type: aws_s3_bucket_public_access_block
+    attribute: block_public_acls
+    condition: equals
+    value: true
+  - tf_type: aws_s3_bucket_public_access_block
+    attribute: block_public_policy
+    condition: equals
+    value: true
+  - tf_type: aws_s3_bucket_public_access_block
+    attribute: ignore_public_acls
+    condition: equals
+    value: true
+  - tf_type: aws_s3_bucket_public_access_block
+    attribute: restrict_public_buckets
+    condition: equals
+    value: true
+remediation: Add an aws_s3_bucket_public_access_block for every bucket with all four settings true; serve public content through CloudFront with origin access control.
+references:
+  - "Well-Architected SEC08 / S3 security best practices"

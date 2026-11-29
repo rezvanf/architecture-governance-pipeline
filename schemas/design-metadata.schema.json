@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "design-metadata.schema.json",
+  "title": "DesignMetadata",
+  "description": "Phase 1 output: standardized representation of an architecture design's intent.",
+  "type": "object",
+  "required": ["title", "source_file", "resources", "data_flows", "goals", "parameters"],
+  "properties": {
+    "title": {"type": "string"},
+    "source_file": {"type": "string"},
+    "sections": {"type": "object", "additionalProperties": {"type": "string"}},
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": {"type": "string", "description": "Canonical resource type, e.g. s3, rds"},
+          "mentions": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "data_flows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "target"],
+        "properties": {
+          "source": {"type": "string"},
+          "target": {"type": "string"},
+          "description": {"type": "string"}
+        }
+      }
+    },
+    "goals": {"type": "array", "items": {"type": "string"}},
+    "parameters": {"type": "object", "additionalProperties": {"type": "string"}}
+  }
+}

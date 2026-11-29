@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+build/
+dist/
+.env
+_to_delete/
+reports/
+infra/**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+plan.out
+drift.out

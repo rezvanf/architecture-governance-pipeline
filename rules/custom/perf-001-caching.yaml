@@ -1,0 +1,12 @@
+id: ORG-PERF-001
+title: Use a CDN for public static content
+pillar: performance
+severity: low
+well_architected: [PERF-4]   # Well-Architected question ID(s)
+applies_to: [s3, alb]
+description: Public-facing static content should be served through CloudFront.
+intent:
+  requires_any: [cloudfront, cdn, edge cache]
+remediation: Front static assets and public endpoints with CloudFront.
+references:
+  - "Well-Architected PERF04: How do you select and configure networking resources?"

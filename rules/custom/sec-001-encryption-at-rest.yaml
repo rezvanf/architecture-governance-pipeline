@@ -1,0 +1,25 @@
+id: ORG-SEC-001
+title: Encrypt data stores at rest
+pillar: security
+severity: high
+well_architected: [SEC-8]   # Well-Architected question ID(s)
+applies_to: [s3, rds, dynamodb, elasticache]
+description: All persistent data stores must be encrypted at rest with KMS-managed keys.
+intent:
+  requires_any: [encrypt, kms, sse]
+checks:
+  - tf_type: aws_s3_bucket
+    condition: has_companion
+    companion: aws_s3_bucket_server_side_encryption_configuration
+    link: bucket
+  - tf_type: aws_db_instance
+    attribute: storage_encrypted
+    condition: equals
+    value: true
+  - tf_type: aws_dynamodb_table
+    attribute: server_side_encryption.0.enabled
+    condition: equals
+    value: true
+remediation: Add aws_s3_bucket_server_side_encryption_configuration (aws:kms) for each bucket, set storage_encrypted = true on RDS, and enable server_side_encryption on DynamoDB tables.
+references:
+  - "Well-Architected SEC08: How do you protect your data at rest?"

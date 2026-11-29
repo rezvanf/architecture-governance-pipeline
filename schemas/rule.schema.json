@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rule.schema.json",
+  "title": "GovernanceRule",
+  "description": "An organization-specific rule in rules/custom/.",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "pillar",
+    "severity"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z]+-[A-Z]+-[0-9]{3}$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "pillar": {
+      "enum": [
+        "security",
+        "reliability",
+        "performance",
+        "operational_excellence",
+        "cost_optimization",
+        "sustainability"
+      ]
+    },
+    "severity": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "applies_to": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Resource types, or \"*\" for all designs"
+    },
+    "description": {
+      "type": "string"
+    },
+    "intent": {
+      "type": "object",
+      "properties": {
+        "requires_any": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "tf_type"
+        ],
+        "properties": {
+          "tf_type": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$",
+            "description": "Terraform resource type, e.g. aws_db_instance"
+          },
+          "attribute": {
+            "type": "string",
+            "description": "Dotted attribute path; list indices for nested blocks, e.g. point_in_time_recovery.0.enabled"
+          },
+          "condition": {
+            "enum": [
+              "exists",
+              "equals",
+              "not_equals",
+              "in",
+              "gte",
+              "lte",
+              "has_companion"
+            ]
+          },
+          "value": {},
+          "companion": {
+            "type": "string",
+            "description": "has_companion: resource type that must reference this resource"
+          },
+          "link": {
+            "type": "string",
+            "description": "has_companion: the companion's argument holding the reference (default: bucket)"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "condition": {
+                  "const": "has_companion"
+                }
+              },
+              "required": [
+                "condition"
+              ]
+            },
+            "then": {
+              "required": [
+                "companion"
+              ]
+            },
+            "else": {
+              "required": [
+                "attribute"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "remediation": {
+      "type": "string"
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "well_architected": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(SEC|REL|OPS|PERF|COST|SUS)-[0-9]+$"
+      },
+      "description": "Well-Architected pillar question IDs, e.g. REL-10, as used in AWS Config conformance-pack mappings"
+    }
+  }
+}

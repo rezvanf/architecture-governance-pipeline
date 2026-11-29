@@ -1,0 +1,17 @@
+id: ORG-REL-001
+title: Run production databases across multiple AZs
+pillar: reliability
+severity: high
+well_architected: [REL-10]   # Well-Architected question ID(s)
+applies_to: [rds]
+description: Production relational databases must be deployed Multi-AZ.
+intent:
+  requires_any: [multi-az, multi az, availability zones, standby]
+checks:
+  - tf_type: aws_db_instance
+    attribute: multi_az
+    condition: equals
+    value: true
+remediation: Set multi_az = true on aws_db_instance, or use aws_rds_cluster (Aurora) with instances in at least two AZs.
+references:
+  - "Well-Architected REL10: How do you use fault isolation to protect your workload?"

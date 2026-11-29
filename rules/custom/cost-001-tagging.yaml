@@ -1,0 +1,20 @@
+id: ORG-COST-001
+title: Apply cost-allocation tags
+pillar: cost_optimization
+severity: low
+well_architected: [COST-3]   # Well-Architected question ID(s)
+applies_to: ["*"]
+description: All resources must carry the mandatory cost-allocation tags (CostCentre, Owner, Environment).
+intent:
+  requires_any: [tag, cost centre, cost center, costcentre]
+checks:
+  # tags_all includes the provider's default_tags, so either way of tagging passes.
+  - tf_type: aws_s3_bucket
+    attribute: tags_all.CostCentre
+    condition: exists
+  - tf_type: aws_db_instance
+    attribute: tags_all.CostCentre
+    condition: exists
+remediation: Set default_tags { tags = { CostCentre, Owner, Environment } } in the aws provider block, or tag each resource.
+references:
+  - "Well-Architected COST03: How do you monitor usage and cost?"

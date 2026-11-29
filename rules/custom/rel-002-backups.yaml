@@ -1,0 +1,21 @@
+id: ORG-REL-002
+title: Retain automated backups for at least 7 days
+pillar: reliability
+severity: medium
+well_architected: [REL-9]   # Well-Architected question ID(s)
+applies_to: [rds, dynamodb]
+description: Databases must have automated backups / point-in-time recovery with >= 7 days retention.
+intent:
+  requires_any: [backup, point-in-time, pitr, snapshot, rpo]
+checks:
+  - tf_type: aws_db_instance
+    attribute: backup_retention_period
+    condition: gte
+    value: 7
+  - tf_type: aws_dynamodb_table
+    attribute: point_in_time_recovery.0.enabled
+    condition: equals
+    value: true
+remediation: Set backup_retention_period >= 7 on aws_db_instance; add point_in_time_recovery { enabled = true } to aws_dynamodb_table.
+references:
+  - "Well-Architected REL09: How do you back up data?"

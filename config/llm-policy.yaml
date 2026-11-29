@@ -1,0 +1,15 @@
+# Which designs may be sent to which LLM provider by `govern analyze --llm`.
+#
+# A design declares its classification in its overview, e.g.
+#   - **Classification:** synthetic
+# A design with no classification is treated as `unclassified` and is never sent.
+#
+# Day 1 (Claude Code on a personal Claude Pro plan, consumer terms): only made-up or
+# public material. Real internal designs wait for Bedrock in your own AWS account.
+# Agree these lists with your compliance team; this file is the control they review.
+default_classification: unclassified
+
+providers:
+  claude-code: [public, synthetic]
+  anthropic-api: [public, synthetic]
+  # bedrock: [public, synthetic, internal, confidential]   # day 2, once approved
