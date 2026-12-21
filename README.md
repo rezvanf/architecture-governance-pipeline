@@ -51,7 +51,8 @@ flowchart LR
 uv sync --all-extras        # creates .venv, installs everything, writes uv.lock
 
 # Phase 1 — extract metadata from a design
-uv run govern ingest examples/sample-design.md -o build/metadata.json
+# (new designs: copy templates/design-template.md; --strict fails if it isn't followed)
+uv run govern ingest examples/sample-design.md -o build/metadata.json --strict
 
 # Phase 2 — risk profile against custom rules (+ LLM if configured)
 uv run govern analyze examples/sample-design.md

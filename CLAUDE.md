@@ -83,11 +83,15 @@ The sandbox for automated runs may have no network: don't treat a failed `mcp-ch
   actionable error (`uv sync --extra ...`) if missing.
 - **CLI:** each command is a `cmd_*` function in `cli.py`.
   - Output: JSON by default, Markdown when `-o file.md`.
-  - Exit codes: 0 ok; 1 findings or non-compliance; 2 missing dependency or misconfiguration;
+  - Exit codes: 0 ok; 1 findings, non-compliance, or `ingest --strict` template errors; 2 missing dependency or misconfiguration;
     3 refused by the data gate.
 - **Tests:** `unittest` (pytest-compatible), offline and deterministic. Fake external systems
   (stand-in MCP sessions, a fake `claude` script, a fake boto3 client), never call them.
   Tests that need a binary (`opa`) use `skipUnless` with a reason; never a silent pass.
+- **Designs:** new designs start from `templates/design-template.md`. If you change a heading
+  name the parser relies on (Overview, Data Flows, Goals) or the catalogue, update the template,
+  `ingestion/template.py` and `tests/test_template.py` together. Guidance goes in HTML comments,
+  which the parser strips, so it never counts as design content.
 - **Docstrings:** keep module docstrings explaining *why*. Comments only where the code can't speak for itself.
 - **AWS resources** (`infra/`):
   - Least privilege; private and KMS-encrypted by default.

@@ -30,3 +30,7 @@ RESOURCE_KEYWORDS: dict[str, list[str]] = {
 
 GOAL_HEADINGS = ("goal", "objective", "requirement", "nfr", "non-functional", "success criteria")
 PARAM_HEADINGS = ("parameter", "constraint", "environment", "overview", "summary")
+
+# Classification levels a design may declare. Which of them may be sent to an
+# LLM provider is decided by config/llm-policy.yaml, not here.
+CLASSIFICATIONS = ("public", "synthetic", "internal", "confidential", "restricted")

@@ -13,7 +13,7 @@ from .analysis.evaluator import ClaudeCodeError
 from .analysis.aggregator import MCPServerSource, load_server_configs, map_arguments, resolve_tool
 from . import terraform
 from .audit import detect_drift
-from .ingestion import parse_design
+from .ingestion import check_template, parse_design
 from .models import Pillar
 from .policy import validate_plan, write_policies
 
@@ -48,7 +48,14 @@ def _pillars(arg: str | None) -> list[Pillar] | None:
 
 
 def cmd_ingest(a) -> int:
-    _emit(parse_design(a.design).to_dict(), a.output)
+    design = parse_design(a.design)
+    issues = check_template(design)
+    for issue in issues:
+        print(f"{a.design}: {issue}", file=sys.stderr)
+    _emit(design.to_dict(), a.output)
+    if a.strict and any(i.level == "error" for i in issues):
+        print("Design does not follow templates/design-template.md (--strict).", file=sys.stderr)
+        return 1
     return 0
 
 
@@ -224,7 +231,10 @@ def build_parser() -> argparse.ArgumentParser:
     pillar_help = "comma-separated pillars to query, e.g. security,reliability (default: all)"
 
     s = sub.add_parser("ingest", help="Phase 1: parse a design into metadata")
-    s.add_argument("design"); s.add_argument("-o", "--output"); s.set_defaults(fn=cmd_ingest)
+    s.add_argument("design"); s.add_argument("-o", "--output")
+    s.add_argument("--strict", action="store_true",
+                   help="exit 1 if the design doesn't follow templates/design-template.md")
+    s.set_defaults(fn=cmd_ingest)
 
     s = sub.add_parser("analyze", help="Phase 2: generate a risk profile")
     s.add_argument("design"); s.add_argument("-o", "--output")

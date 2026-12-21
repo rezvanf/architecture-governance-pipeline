@@ -18,6 +18,12 @@ _KV = re.compile(r"^\**([A-Za-z][\w /-]{1,40}?)\**\s*:\s*\**\s*(.+)$")
 _ARROW = re.compile(r"\s*(?:->|→|=>)\s*")
 _SENT_SPLIT = re.compile(r"(?<=[.!?])\s+|\n")
 _COMPILED = {t: [re.compile(p, re.I) for p in pats] for t, pats in RESOURCE_KEYWORDS.items()}
+_COMMENT = re.compile(r"<!--.*?-->", re.S)
+
+
+def strip_comments(text: str) -> str:
+    """Remove HTML comments, so template guidance never counts as design content."""
+    return _COMMENT.sub("", text)
 
 
 def _clean(s: str) -> str:
@@ -99,6 +105,7 @@ def _extract_parameters(sections: dict[str, str]) -> dict[str, str]:
 
 
 def parse_markdown(text: str, source_file: str = "<string>") -> DesignMetadata:
+    text = strip_comments(text)
     title, sections = _split_sections(text)
     return DesignMetadata(
         title=title,
